@@ -9,8 +9,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-1041-814X"
 repository-code: "https://github.com/eigensoundlab/ballistic-engine"
 license: Apache-2.0
-version: 0.5.0
-date-released: 2026-11-19
+version: 0.5.1
+date-released: 2026-12-11
 keywords:
   - game audio
   - sound synthesis
