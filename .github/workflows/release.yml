@@ -4,6 +4,9 @@
 #   ballistic-engine-VERSION-PLATFORM.zip   the shared and static library, the CLI, the header, the Python binding
 #   ballistic-engine-VERSION-unity.zip      BallisticEngine.cs and the native plugins in Unity's folder layout
 # Run by hand without "publish" (Actions > Release > Run workflow) it builds the same files as artifacts only.
+# A release made on GitHub's page (which makes the tag and so starts this workflow) gets the files added to it, its
+# notes kept. To add the files to an existing release whose run failed, run by hand with its tag (v0.5.1): the files
+# are built from the tag, whichever branch the run is started on.
 name: Release
 
 on:
@@ -15,6 +18,10 @@ on:
         description: "Publish a release v<version from CMakeLists.txt> from this commit"
         type: boolean
         default: false
+      tag:
+        description: "Or build an existing tag (v0.5.1) and add the files to its release"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -37,6 +44,8 @@ jobs:
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Build
         shell: bash
         run: |
@@ -104,6 +113,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
@@ -134,14 +145,22 @@ jobs:
           name: unity
           path: out/*unity.zip
       - name: GitHub release
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG_INPUT: ${{ inputs.tag }}
         run: |
-          awk -v v="$VERSION" '$1=="##" && $2==v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          test -s notes.md || { echo "CHANGELOG.md has no '## $VERSION' section"; exit 1; }
           tag="v$VERSION"
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
+          if [ -n "$TAG_INPUT" ]; then
+            test "$TAG_INPUT" = "$tag" || { echo "Tag $TAG_INPUT, but CMakeLists.txt there says $VERSION"; exit 1; }
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
             test "$GITHUB_REF_NAME" = "$tag" || { echo "tag $GITHUB_REF_NAME, CMakeLists.txt $VERSION"; exit 1; }
           fi
-          gh release create "$tag" out/*.zip --target "$GITHUB_SHA" --title "Ballistic Engine $VERSION" --notes-file notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Made on GitHub's page, or an earlier run stopped: keep its notes, add or replace the files.
+            gh release upload "$tag" out/*.zip --clobber
+          else
+            awk -v v="$VERSION" '$1=="##" && $2==v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+            test -s notes.md || { echo "CHANGELOG.md has no '## $VERSION' section"; exit 1; }
+            gh release create "$tag" out/*.zip --target "$GITHUB_SHA" --title "Ballistic Engine $VERSION" --notes-file notes.md
+          fi
