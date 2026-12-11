@@ -36,7 +36,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build
         shell: bash
         run: |
@@ -94,7 +94,7 @@ jobs:
           import ballistic_engine as be
           s = be.render("railgun", seed=1, action="game")
           print(lib, be.load().version, "%.3f s" % s.seconds, s.events[:2])
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
           path: dist/*.zip
@@ -103,8 +103,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
       - name: Unity package
@@ -129,7 +129,7 @@ jobs:
           (cd unity && zip -qr "../ballistic-engine-$version-unity.zip" BallisticEngine)
           mkdir -p out && cp artifacts/*/*.zip out/ && mv "ballistic-engine-$version-unity.zip" out/
           ls -la out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: unity
           path: out/*unity.zip

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1 - 2026-12-11
+
+A maintenance release: the sound does not change. Every preset renders as in 0.5.0, sample for sample, still
+following Ballistic 3603078 (73 of its 173 presets; the others answer `BE_ERR_KIND`).
+
+- Citation and archiving: `CITATION.cff` (GitHub's "Cite this repository") and `.zenodo.json` name the author with
+  ORCID 0000-0002-1041-814X, the licence and keywords, and record that the engine is derived from Ballistic Foley Lab.
+  This is the first release archived on Zenodo, which gives it a DOI. `tests/test_metadata.py`, run in CI, keeps the
+  version in `CMakeLists.txt` and `CITATION.cff` in step.
+- CI and the release builds use current versions of GitHub's actions (checkout, setup-node, setup-python and
+  upload-artifact 7, setup-dotnet 6, download-artifact 8) in place of version 4, which ran on Node 20.
+- Downloads as before: the library, CLI, header and Python binding for Linux (x64, arm64), macOS (universal),
+  Windows (x64, arm64) and Android (arm64-v8a, armeabi-v7a, x86_64), and a Unity package with the C# binding.
+
 ## 0.5.0 - 2026-11-19
 
 - Follows Ballistic 3603078, which adds a family of game sounds (liquids, mechanisms, heat, fire, footsteps, voices,

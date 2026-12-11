@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Ballistic Engine"
+abstract: "The sound engine of Ballistic Foley Lab in portable C99, for games and tools that render physically computed sounds at runtime, sample for sample like the JavaScript reference engine; with Python and C# bindings."
+type: software
+authors:
+  - family-names: Sandner
+    given-names: Daniel
+    orcid: "https://orcid.org/0000-0002-1041-814X"
+repository-code: "https://github.com/eigensoundlab/ballistic-engine"
+license: Apache-2.0
+version: 0.5.1
+date-released: 2026-12-11
+keywords:
+  - game audio
+  - sound synthesis
+  - physical modelling
+  - procedural audio
+  - real-time audio
+references:
+  - type: software
+    title: "Ballistic Foley Lab"
+    authors:
+      - family-names: Sandner
+        given-names: Daniel
+        orcid: "https://orcid.org/0000-0002-1041-814X"
+    repository-code: "https://github.com/eigensoundlab/ballistic"
