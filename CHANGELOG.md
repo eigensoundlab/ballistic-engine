@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- DOI for all versions, 10.5281/zenodo.25107033, in `CITATION.cff` and the README; Ballistic Foley Lab is referred to
+  by its DOI, 10.5281/zenodo.25106204, in `CITATION.cff` and `.zenodo.json`.
+- Release workflow: a release made on GitHub's page (which makes the tag and starts the workflow) gets the files added
+  to it, keeping its notes, instead of the run failing with "a release with the same tag name already exists". Run by
+  hand with a tag (v0.5.1), it builds that tag and adds the files to its release.
+
 ## 0.5.1 - 2026-12-11
 
 A maintenance release: the sound does not change. Every preset renders as in 0.5.0, sample for sample, still

@@ -1,5 +1,7 @@
 # Ballistic Engine
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107033.svg)](https://doi.org/10.5281/zenodo.25107033)
+
 The sound engine of [Ballistic Foley Lab](https://github.com/eigensoundlab/ballistic) in portable C, for games and
 tools that render sounds at runtime: shots, ricochets, blasts and impacts computed from physics, a new take for every
 seed. It renders what Ballistic renders, sample for sample: the JavaScript engine is the reference, and every preset
@@ -159,5 +161,7 @@ tests/                  C tests, conformance, binding tests
 
 Apache-2.0. Copyright 2026 Daniel Sandner. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-If you use Ballistic Engine in research or teaching, please cite it using [CITATION.cff](CITATION.cff). Author:
-Daniel Sandner ([ORCID 0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)). Releases are archived on Zenodo.
+If you use Ballistic Engine in research or teaching, please cite it with the DOI
+[10.5281/zenodo.25107033](https://doi.org/10.5281/zenodo.25107033), which stands for all versions (each release also
+has a DOI of its own on Zenodo), or using [CITATION.cff](CITATION.cff). Author: Daniel Sandner ([ORCID
+0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)).

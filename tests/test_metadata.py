@@ -34,6 +34,19 @@ class Metadata(unittest.TestCase):
         self.assertEqual(self.zenodo["title"], re.search(r'^title:\s*"([^"]+)"', self.cff, re.M).group(1))
         self.assertNotIn("version", self.zenodo, "Zenodo takes the version from the release tag")
 
+    def test_doi_for_all_versions_agrees(self):
+        doi = re.search(r"^doi:\s*(\S+)", self.cff, re.M).group(1)
+        self.assertRegex(doi, r"^10\.5281/zenodo\.\d+$")
+        self.assertIn(f"value: {doi}", self.cff)
+        self.assertIn(f"https://doi.org/{doi})", read("README.md"))
+        self.assertNotIn("doi", self.zenodo, "Zenodo assigns the DOI itself")
+
+    def test_release_adds_files_to_an_existing_release(self):
+        wf = read(".github/workflows/release.yml")
+        self.assertIn('gh release upload "$tag" out/*.zip --clobber', wf)
+        self.assertIn("ref: ${{ inputs.tag || github.ref }}", wf)
+        self.assertEqual(wf.count("ref: ${{ inputs.tag || github.ref }}"), 2, "both jobs build the same tag")
+
 
 if __name__ == "__main__":
     unittest.main()

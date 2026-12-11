@@ -9,6 +9,11 @@ authors:
     orcid: "https://orcid.org/0000-0002-1041-814X"
 repository-code: "https://github.com/eigensoundlab/ballistic-engine"
 license: Apache-2.0
+doi: 10.5281/zenodo.25107033
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25107033
+    description: "All versions (concept DOI). Each release also has a DOI of its own on Zenodo."
 version: 0.5.1
 date-released: 2026-12-11
 keywords:
@@ -25,3 +30,4 @@ references:
         given-names: Daniel
         orcid: "https://orcid.org/0000-0002-1041-814X"
     repository-code: "https://github.com/eigensoundlab/ballistic"
+    doi: 10.5281/zenodo.25106204
