@@ -158,3 +158,6 @@ tests/                  C tests, conformance, binding tests
 ## Licence
 
 Apache-2.0. Copyright 2026 Daniel Sandner. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+If you use Ballistic Engine in research or teaching, please cite it using [CITATION.cff](CITATION.cff). Author:
+Daniel Sandner ([ORCID 0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)). Releases are archived on Zenodo.

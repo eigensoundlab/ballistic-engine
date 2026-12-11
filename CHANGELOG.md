@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Citation and Zenodo metadata: `CITATION.cff` and `.zenodo.json` with the author's ORCID, checked by
+  `tests/test_metadata.py` (run in CI), so releases archived on Zenodo carry complete metadata.
+
 ## 0.5.0 - 2026-11-19
 
 - Follows Ballistic 3603078, which adds a family of game sounds (liquids, mechanisms, heat, fire, footsteps, voices,

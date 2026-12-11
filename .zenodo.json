@@ -1,0 +1,18 @@
+{
+  "title": "Ballistic Engine",
+  "upload_type": "software",
+  "description": "<p>Ballistic Engine is the sound engine of Ballistic Foley Lab in portable C99, for games and tools that render physically computed sounds at runtime: shots, ricochets, blasts, discharges, implosions, destruction, forcefields, jets, rockets and rotors, a new take for every seed. It renders what Ballistic Foley Lab's JavaScript engine renders, sample for sample, checked on every change. Thread-safe, no dependencies beyond the C library; bindings for Python and C# (Unity, .NET).</p>",
+  "creators": [
+    { "name": "Sandner, Daniel", "orcid": "0000-0002-1041-814X" }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "game audio", "sound synthesis", "physical modelling", "procedural audio", "sound design",
+    "C", "real-time audio", "Unity"
+  ],
+  "related_identifiers": [
+    { "identifier": "https://github.com/eigensoundlab/ballistic", "relation": "isDerivedFrom", "resource_type": "software" }
+  ]
+}
